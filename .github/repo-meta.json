@@ -1,0 +1,27 @@
+{
+  "description": "Core Product Manager Agent: AI product manager, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "product-management",
+    "prd",
+    "product-spec",
+    "requirements",
+    "acceptance-criteria",
+    "bug-triage",
+    "user-stories",
+    "product-manager",
+    "specification",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}

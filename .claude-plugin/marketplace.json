@@ -1,0 +1,14 @@
+{
+  "name": "core-product-manager-agent",
+  "description": "An AI product manager for the core product. Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags. Use when you need a spec, acceptance criteria, a defect triage, a feedback sort, a build accepted or a flag rollout planned.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "core-product-manager-agent",
+      "source": "./",
+      "description": "An AI product manager for the core product. Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags. Use when you need a spec, acceptance criteria, a defect triage, a feedback sort, a build accepted or a flag rollout planned."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "core-product-manager-agent",
+  "description": "An AI product manager for the core product. Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags. Use when you need a spec, acceptance criteria, a defect triage, a feedback sort, a build accepted or a flag rollout planned.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/core-product-manager-agent",
+  "repository": "https://github.com/bhaweshtibrewal/core-product-manager-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "product",
+    "agent skill",
+    "xtarvrse",
+    "product management",
+    "prd",
+    "product spec",
+    "requirements",
+    "acceptance criteria",
+    "bug triage",
+    "user stories",
+    "product manager",
+    "specification",
+    "quality",
+    "ai agent",
+    "ai agents",
+    "agent skills",
+    "claude code",
+    "claude code skill",
+    "claude code plugin",
+    "claude skills",
+    "agents md",
+    "open source"
+  ]
+}
