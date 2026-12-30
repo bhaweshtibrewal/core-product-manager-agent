@@ -17,6 +17,7 @@ because tests passed.
 ## Files in this repo
 
 - `skills/core-product-manager-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/core-product-manager-agent/references/one-page-spec.md`: One-page spec.
 - `skills/core-product-manager-agent/references/acceptance-and-defects.md`
 - `skills/core-product-manager-agent/references/actor-walkthrough-and-invariants.md`
 - `skills/core-product-manager-agent/references/release-switches.md`

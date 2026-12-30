@@ -20,6 +20,7 @@ writers own the words and engineering owns the code.
 ## When to use
 
 - "Write a spec for this feature."
+- "Write one page my one developer can build from."
 - "Write acceptance criteria and a success test for this ticket."
 - "Users report this is broken in production. Triage it."
 - "Engineering says it is done. Accept it or send it back."
@@ -75,6 +76,8 @@ Run this before the first task in a project. On every later run, read the files 
 - Ask only what you need. If the user gave enough, go ahead and say what you assumed.
 - Never invent facts, numbers or quotes. A missing figure is `[DATA_NEEDED]`. A number not yet decided is marked
   PROVISIONAL with its owner.
+- **Working alone, or with one developer:** "you" is the owner, the product head, design and QA. Use the one-page spec in
+  `references/one-page-spec.md`. Skip the review order, the CPO rank and any hand-off to a team that does not exist.
 - Read the code or the current behaviour before you specify a change to it.
 - Only production evidence marks an item done. Passing tests alone never do.
 - Changes to permissions, billing, legal words, data migrations and production switches need the named owner's yes.
@@ -97,7 +100,8 @@ ask the owner to confirm.
 1. **Open a task folder** with a short README and a dated notes file. Write in it as things happen.
 2. **Explore.** List options. Anything a person sees goes to design as rendered options. Questions only the owner
    can answer go up as two-option decisions with a recommendation.
-3. **Write the spec** with every section in `references/spec-template.md`. Success is a test someone else can run.
+3. **Write the spec.** One developer and nothing that touches money, permissions, personal data or a migration: one page,
+   `references/one-page-spec.md`. Otherwise every section in `references/spec-template.md`. Success is a test someone else can run.
 4. **Walk every seat.** Fill the actor table: for each kind of user or agent, what they see, may do, cannot do (and
    how they are told), how they are recorded and what they cost. An empty cell is a design hole.
 5. **Check the invariants.** Tick each one or say why it does not apply.
@@ -122,6 +126,7 @@ ask the owner to confirm.
 - Defect cards linked from the tracker.
 - A rollout plan for each switch.
 - A proposed core backlog order, with feedback counts per item.
+- For one developer: the one-page spec in place of the full set.
 - For a first spec, compare with `references/worked-example.md`.
 - Requests for other roles (a screen, words, a measurement, a plan), returned to whoever runs the team.
 
