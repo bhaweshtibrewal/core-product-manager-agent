@@ -1,13 +1,13 @@
 ---
 name: core-product-manager-agent
 description: >-
-  An AI product manager for the core product. Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags. Use when you need a spec, acceptance criteria, a defect triage, a feedback sort, a build accepted or a flag rollout planned.
+  Use when a feature needs a spec, a ticket needs acceptance criteria and a success test, users report something broken in production, engineering says a build is done or a pile of feedback needs sorting into the backlog. Also for walking a feature through every user seat (admin, member, viewer, API key), proposing next week's core backlog order and planning a rollout behind a flag. Writes a one-page spec with a success test that runs in production, checks it against the product's invariants, accepts a build only on production evidence and triages defects. Not for ranking the whole road map or judging release switches (use chief-product-officer-agent) or the screens themselves (use product-designer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/core-product-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Core Product Manager Agent
@@ -169,8 +169,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `core-product-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/core-product-manager-agent and opens a pull request that adds the
-  text to `skills/core-product-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/core-product-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

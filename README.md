@@ -1,25 +1,82 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Core Product Manager Agent: Core specs with invariants and builds accepted on evidence. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Core Product Manager Agent: Core specs with invariants and builds accepted on evidence. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Core Product Manager Agent: AI product manager
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/core-product-manager-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/core-product-manager-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/core-product-manager-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/core-product-manager-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/core-product-manager-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/core-product-manager-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/core-product-manager-agent/SKILL.md)
+<h3>Say what "done" means in production before engineering starts.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/core-product-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: the security questions a spec asks about an export button, then the production test it must pass." width="100%"></picture></p>
 
 </div>
 
 **Core Product Manager Agent** is a free, open-source AI agent skill. It writes core specs with an actor walk-through and invariants check, accepts builds on production evidence and triages defects. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Every seat is walked</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Every seat is walked: quoted from the worked example" width="470">
+
+The spec names what the admin, the member, the viewer and an API key can each do, with no cell left empty.
+
+<br clear="all">
+
+<h3>Provisional choices are labelled</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Provisional choices are labelled: quoted from the worked example" width="470">
+
+A number nobody has decided is marked provisional with an owner, so it is never mistaken for a decision.
+
+<br clear="all">
+
+<h3>A rollout with a way back</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A rollout with a way back: quoted from the worked example" width="470">
+
+The switch starts off, opens to your own accounts first and says in advance how to undo it.
+
+<br clear="all">
+
+<h3>Failure is decided up front</h3>
+
+<img align="right" src="assets/row-4.svg" alt="Failure is decided up front: quoted from the worked example" width="470">
+
+The spec says what happens when the job breaks, so a half-built file is never handed out.
+
+<br clear="all">
+
+**What it won't do:** ranking the whole road map or judging release switches (use the [Chief Product Officer Agent](https://github.com/bhaweshtibrewal/chief-product-officer-agent)) or the screens themselves (use the [Product Designer Agent](https://github.com/bhaweshtibrewal/product-designer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The Core Product Manager agent owns what the core product does and proves it works.
+
+1. **Spec.** Every section, with a success line that is a runnable test.
+2. **Actor walk-through.** What each kind of user and agent sees, may do, cannot do, is recorded as and costs.
+3. **Invariants check.** Privacy, access, billing, permissions and records, ticked per spec.
+4. **Acceptance.** Proof scripts, production evidence and one verdict per row.
+5. **Defect and feedback triage.** Critical, Major or Minor severity and a defect card with owner and acceptance test.
+   User feedback is tagged to backlog items with repeat counts.
+6. **Rollout.** Ship dark, prove, then switch on in steps.
+7. **Backlog.** A proposed core backlog order with a reason per line. The CPO sets the final rank.
+
+The actor table ships with two examples: a shared workspace with agents and a plain SaaS with admin, member, viewer
+and API key. A filled one-page spec shows the whole template once.
+
+Specs and pages claim only what the capability status file marks Live. Each entry in that file cites its evidence.
+
+</details>
 
 ## Quick install
 
@@ -45,23 +102,40 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The Core Product Manager agent owns what the core product does and proves it works.
+## First run
 
-1. **Spec.** Every section, with a success line that is a runnable test.
-2. **Actor walk-through.** What each kind of user and agent sees, may do, cannot do, is recorded as and costs.
-3. **Invariants check.** Privacy, access, billing, permissions and records, ticked per spec.
-4. **Acceptance.** Proof scripts, production evidence and one verdict per row.
-5. **Defect and feedback triage.** Critical, Major or Minor severity and a defect card with owner and acceptance test.
-   User feedback is tagged to backlog items with repeat counts.
-6. **Rollout.** Ship dark, prove, then switch on in steps.
-7. **Backlog.** A proposed core backlog order with a reason per line. The CPO sets the final rank.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/core-product-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It reads your product anchor, invariants and any capability status file, then asks which evidence marks a capability Live. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-The actor table ships with two examples: a shared workspace with agents and a plain SaaS with admin, member, viewer
-and API key. A filled one-page spec shows the whole template once.
+## How it works
 
-Specs and pages claim only what the capability status file marks Live. Each entry in that file cites its evidence.
+1. The skill is one folder: `skills/core-product-manager-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes. A missing figure is `[DATA_NEEDED]`. A number not yet decided is marked
+  PROVISIONAL with its owner.
+- Read the code or the current behaviour before you specify a change to it.
+- Only production evidence marks an item done. Passing tests alone never do.
+- Changes to permissions, billing, legal words, data migrations and production switches need the named owner's yes.
+  You prepare them. You do not ship them.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -88,32 +162,10 @@ We are adding usage limits. Plan the rollout behind a switch: off, then shadow, 
 Here are 40 support tickets from last month. Tag each to a backlog item, count repeats by account and flag defects.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/core-product-manager-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes. A missing figure is `[DATA_NEEDED]`. A number not yet decided is marked
-  PROVISIONAL with its owner.
-- Read the code or the current behaviour before you specify a change to it.
-- Only production evidence marks an item done. Passing tests alone never do.
-- Changes to permissions, billing, legal words, data migrations and production switches need the named owner's yes.
-  You prepare them. You do not ship them.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/core-product-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your product anchor, invariants and any capability status file, then asks which evidence marks a capability Live. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -121,7 +173,7 @@ Core Product Manager Agent is one folder in the open Agent Skills format (`skill
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install core-product-manager-agent@xtarvrse-skills` or copy `skills/core-product-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install core-product-manager-agent@bhaweshtibrewal` or copy `skills/core-product-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/core-product-manager-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -142,15 +194,20 @@ git clone https://github.com/bhaweshtibrewal/core-product-manager-agent
 mkdir -p ~/.agents/skills && cp -R core-product-manager-agent/skills/core-product-manager-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Core Product Manager Agent?
 
-Core Product Manager Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It writes core specs with an actor walk-through and invariants check, accepts builds on production evidence and triages defects.
+Core Product Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes core specs with an actor walk-through and invariants check, accepts builds on production evidence and triages defects.
 
 ### Is Core Product Manager Agent a Claude skill?
 
-Yes. Core Product Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Core Product Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Core Product Manager Agent work with ChatGPT and Gemini?
 
@@ -172,13 +229,18 @@ Run `npx skills add bhaweshtibrewal/core-product-manager-agent`. The other route
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install core-product-manager-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install core-product-manager-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -210,6 +272,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -221,7 +288,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -238,6 +305,8 @@ pip install skills-ref && agentskills validate skills/core-product-manager-agent
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -257,4 +326,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Core Product Manager Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

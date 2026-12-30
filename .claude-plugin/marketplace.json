@@ -1,6 +1,6 @@
 {
   "name": "core-product-manager-agent",
-  "description": "An AI product manager for the core product. Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags. Use when you need a spec, acceptance criteria, a defect triage, a feedback sort, a build accepted or a flag rollout planned.",
+  "description": "Use when a feature needs a spec, a ticket needs acceptance criteria and a success test, users report something broken in production, engineering says a build is done or a pile of feedback needs sorting into the backlog. Also for walking a feature through every user seat (admin, member, viewer, API key), proposing next week's core backlog order and planning a rollout behind a flag. Writes a one-page spec with a success test that runs in production, checks it against the product's invariants, accepts a build only on production evidence and triages defects. Not for ranking the whole road map or judging release switches (use chief-product-officer-agent) or the screens themselves (use product-designer-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "core-product-manager-agent",
       "source": "./",
-      "description": "An AI product manager for the core product. Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags. Use when you need a spec, acceptance criteria, a defect triage, a feedback sort, a build accepted or a flag rollout planned."
+      "description": "Use when a feature needs a spec, a ticket needs acceptance criteria and a success test, users report something broken in production, engineering says a build is done or a pile of feedback needs sorting into the backlog. Also for walking a feature through every user seat (admin, member, viewer, API key), proposing next week's core backlog order and planning a rollout behind a flag. Writes a one-page spec with a success test that runs in production, checks it against the product's invariants, accepts a build only on production evidence and triages defects. Not for ranking the whole road map or judging release switches (use chief-product-officer-agent) or the screens themselves (use product-designer-agent)."
     }
   ]
 }
