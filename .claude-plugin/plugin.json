@@ -1,7 +1,7 @@
 {
   "name": "core-product-manager-agent",
   "description": "Use when a feature needs a spec, a ticket needs acceptance criteria and a success test, users report something broken in production, engineering says a build is done or a pile of feedback needs sorting into the backlog. Also for walking a feature through every user seat (admin, member, viewer, API key), proposing next week's core backlog order and planning a rollout behind a flag. Writes a one-page spec with a success test that runs in production, checks it against the product's invariants, accepts a build only on production evidence and triages defects. Not for ranking the whole road map or judging release switches (use chief-product-officer-agent) or the screens themselves (use product-designer-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
