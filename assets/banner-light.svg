@@ -129,27 +129,27 @@
 <line x1="918.5" y1="250.8" x2="772.6" y2="261.0" stroke="#5B3FD1" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="883.6" y1="339.2" x2="918.5" y2="250.8" stroke="#5B3FD1" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="883.6" y1="339.2" x2="772.6" y2="261.0" stroke="#5B3FD1" stroke-opacity="0.4" stroke-width="1.2"/>
-<circle cx="772.6" cy="261.0" r="20" fill="url(#halo)"/>
+<circle cx="772.6" cy="261.0" r="20" fill="#5B3FD1" fill-opacity=".14"/>
 <circle cx="772.6" cy="261.0" r="4.2" fill="#5B3FD1"/>
-<circle cx="772.6" cy="261.0" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".45"/>
-<circle cx="693.2" cy="183.1" r="20" fill="url(#halo)"/>
+<circle cx="772.6" cy="261.0" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".5"/>
+<circle cx="693.2" cy="183.1" r="20" fill="#5B3FD1" fill-opacity=".14"/>
 <circle cx="693.2" cy="183.1" r="4.2" fill="#5B3FD1"/>
-<circle cx="693.2" cy="183.1" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".45"/>
-<circle cx="1115.4" cy="216.1" r="20" fill="url(#halo)"/>
+<circle cx="693.2" cy="183.1" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".5"/>
+<circle cx="1115.4" cy="216.1" r="20" fill="#5B3FD1" fill-opacity=".14"/>
 <circle cx="1115.4" cy="216.1" r="4.2" fill="#5B3FD1"/>
-<circle cx="1115.4" cy="216.1" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".45"/>
-<circle cx="1061.9" cy="96.3" r="20" fill="url(#halo)"/>
+<circle cx="1115.4" cy="216.1" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".5"/>
+<circle cx="1061.9" cy="96.3" r="20" fill="#5B3FD1" fill-opacity=".14"/>
 <circle cx="1061.9" cy="96.3" r="4.2" fill="#5B3FD1"/>
-<circle cx="1061.9" cy="96.3" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".45"/>
-<circle cx="1116.8" cy="176.5" r="20" fill="url(#halo)"/>
+<circle cx="1061.9" cy="96.3" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".5"/>
+<circle cx="1116.8" cy="176.5" r="20" fill="#5B3FD1" fill-opacity=".14"/>
 <circle cx="1116.8" cy="176.5" r="4.2" fill="#5B3FD1"/>
-<circle cx="1116.8" cy="176.5" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".45"/>
-<circle cx="918.5" cy="250.8" r="20" fill="url(#halo)"/>
+<circle cx="1116.8" cy="176.5" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".5"/>
+<circle cx="918.5" cy="250.8" r="20" fill="#5B3FD1" fill-opacity=".14"/>
 <circle cx="918.5" cy="250.8" r="4.2" fill="#5B3FD1"/>
-<circle cx="918.5" cy="250.8" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".45"/>
-<circle cx="883.6" cy="339.2" r="20" fill="url(#halo)"/>
+<circle cx="918.5" cy="250.8" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".5"/>
+<circle cx="883.6" cy="339.2" r="20" fill="#5B3FD1" fill-opacity=".14"/>
 <circle cx="883.6" cy="339.2" r="4.2" fill="#5B3FD1"/>
-<circle cx="883.6" cy="339.2" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".45"/>
+<circle cx="883.6" cy="339.2" r="9" fill="none" stroke="#5B3FD1" stroke-opacity=".5"/>
 <circle cx="706.8" cy="105.6" r="1.0" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="1069.3" cy="354.5" r="0.6" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="790.6" cy="267.8" r="0.6" fill="#7A766E" fill-opacity=".5"/>
@@ -213,9 +213,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#E2DED6"/>
-<rect x="56" y="52" width="287" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
+<rect x="56" y="52" width="413" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
 <circle cx="73" cy="67" r="4.5" fill="#5B3FD1"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">XTARVRSE SKILLS  ·  PRODUCT</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  AI AGENT  ·  PRODUCT</text>
 <text x="53" y="186" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.5" fill="#0E0E11">Core Product Manager Agent</text>
 <text x="56" y="230" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">Core specs with invariants and builds accepted on evidence</text>
 <rect x="56.5" y="303.5" width="614" height="41" rx="20" fill="#F1EFEA" stroke="#E2DED6"/>

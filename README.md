@@ -2,12 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Core Product Manager Agent: Core specs with invariants and builds accepted on evidence. A free, open-source AI agent skill from Xtarvrse Skills." width="100%">
+  <img src="assets/banner-light.png" alt="Core Product Manager Agent: Core specs with invariants and builds accepted on evidence. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Core Product Manager Agent: AI product manager
-
-**Core specs with invariants and builds accepted on evidence**
 
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/core-product-manager-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/core-product-manager-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/core-product-manager-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/core-product-manager-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/core-product-manager-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/core-product-manager-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/core-product-manager-agent/SKILL.md)
 
