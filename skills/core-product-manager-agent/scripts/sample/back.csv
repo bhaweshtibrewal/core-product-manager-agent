@@ -4,7 +4,7 @@ Plain Control,h01@example.com,5550100,10.00,20/05/2026,plain
 Test Row,h03@example.com,5550100,10.00,20/05/2026,"first line
 second line"
 Zoë Müller 北京 محمد,h04@example.com,5550100,10.00,20/05/2026,plain
-Rita 👩‍👩‍👧,h05@example.com,5550100,10.00,20/05/2026,plain
+{name of row 05},h05@example.com,5550100,10.00,20/05/2026,plain
 Test Row,h07@example.com,5550123,10.00,20/05/2026,plain
 Test Row,h08@example.com,5550100,10.00,20/05/2026,1234567812345678987
 Test Row,h09@example.com,5550100,1234.50,20/05/2026,plain

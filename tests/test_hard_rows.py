@@ -97,5 +97,5 @@ def test_make_never_writes_over_a_file():
 def test_worked_example_shows_what_the_script_prints():
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        assert hr.main(["check", str(ROOT / "scripts/sample/back.csv")]) == 1
+        assert hr.main(["sample"]) == 1
     assert buf.getvalue().rstrip() in (ROOT / "references/worked-example.md").read_text()

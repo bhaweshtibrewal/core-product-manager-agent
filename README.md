@@ -64,7 +64,7 @@ A number nobody has decided is marked provisional with an owner, so it is never 
 with zeros in front, 5,000 characters in a note. You put them in, export and it says what your product did to them:
 
 ```text
-$ python3 scripts/hard_rows.py check scripts/sample/back.csv
+$ python3 scripts/hard_rows.py sample
   06 MISSING  a real family name that code reads as empty: did not come back. Did the import say so?
   07 CHANGED  zeros in front: the zeros in front are gone: the field is stored as a number
   17 CHANGED  5,003 characters: cut at 255 characters. Was the person told?
@@ -95,7 +95,7 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/core-product-manager-agent
 cd core-product-manager-agent/skills/core-product-manager-agent
-python3 scripts/hard_rows.py check scripts/sample/back.csv | grep -E "MISSING|CHANGED"
+python3 scripts/hard_rows.py sample | grep -E "MISSING|CHANGED"
 ```
 
 </details>

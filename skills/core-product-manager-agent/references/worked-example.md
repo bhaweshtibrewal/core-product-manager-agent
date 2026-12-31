@@ -32,7 +32,7 @@ Three days later: "It is done." The three tests pass. The agent makes the hard r
 and exports the list. Run inside `skills/core-product-manager-agent/`:
 
 ```text
-$ python3 scripts/hard_rows.py check scripts/sample/back.csv
+$ python3 scripts/hard_rows.py sample
   01 ok       a normal row
   02 ok       comma and quotes
   03 ok       line break

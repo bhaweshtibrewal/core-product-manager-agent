@@ -2,6 +2,11 @@
 
 All notable changes to Core Product Manager are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: the crew's hub refused v0.5.0, because the invented export held an emoji with invisible joining signs. The script puts that emoji in when it reads the sample.
+- New: `hard_rows.py sample` compares the invented export. It replaces `hard_rows.py check scripts/sample/back.csv`. `make` and `check` work as before.
+
 ## v0.5.0
 
 - New: `references/what-breaks.md`. 32 questions on imports, invites, deletes, payments, messages, lists and files. Each has a default

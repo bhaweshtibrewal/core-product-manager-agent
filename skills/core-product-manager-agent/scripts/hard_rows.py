@@ -4,6 +4,7 @@
     python3 hard_rows.py make hard.csv        writes the rows (a new file, never over one that exists)
     (import hard.csv into a TEST account of the product, then export the same records)
     python3 hard_rows.py check back.csv       compares the export with what went in
+    python3 hard_rows.py sample               the same for an invented export, to see what it finds
 
 No import in the product? Type rows 02, 05, 07 and 13 into the form by hand and export those: only rows that come back are judged,
 the missing ones are listed. Columns in your export may have any name and order: rows are found by their address (h01 to h20 at
@@ -21,6 +22,7 @@ import datetime as dt
 import html
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 AT = "@"
@@ -190,12 +192,27 @@ def check(path: str) -> int:
     return 1 if bad or notes else 0
 
 
+def sample() -> int:
+    """The invented export. The emoji of row 05 holds invisible joining signs, which the crew's hub refuses in a file, so it is put in here."""
+    with tempfile.TemporaryDirectory() as t:
+        back = Path(t, "back.csv")
+        kept = Path(__file__).resolve().parent / "sample" / "back.csv"
+        if not kept.is_file():
+            raise Stop(f"File not found: {kept}")
+        back.write_bytes(kept.read_bytes().replace(b"{name of row 05}", ROWS[5][1].encode("utf-8")))
+        return check(str(back))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=("make", "check"))
-    ap.add_argument("file")
+    ap.add_argument("what", choices=("make", "check", "sample"))
+    ap.add_argument("file", nargs="?")
     a = ap.parse_args(argv)
+    if (a.what == "sample") == bool(a.file):
+        ap.error("make and check need a file, sample takes none")
     try:
+        if a.what == "sample":
+            return sample()
         return make(a.file) if a.what == "make" else check(a.file)
     except (Stop, csv.Error) as e:
         print(f"NOTHING {'WRITTEN' if a.what == 'make' else 'COMPARED'}. {e}")

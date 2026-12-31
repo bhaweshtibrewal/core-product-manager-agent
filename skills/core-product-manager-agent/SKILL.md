@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/core-product-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Core Product Manager Agent
@@ -116,7 +116,7 @@ paths or secrets.
 
 - `references/one-page-spec.md`: the page, its rules and a filled one.
 - `references/what-breaks.md`: 32 questions by type of feature, each with a default answer and a test.
-- `scripts/hard_rows.py`: 20 rows that break imports and exports, and the comparison after. `scripts/sample/back.csv` is an invented export.
+- `scripts/hard_rows.py`: 20 rows that break imports and exports, and the comparison after. `hard_rows.py sample` compares an invented export.
 - `references/spec-template.md`: every section, for money, permissions, personal data or a migration.
 - `references/actor-walkthrough-and-invariants.md`: two example actor tables and the invariants check.
 - `references/acceptance-and-defects.md`: verdicts, severity, the defect card and feedback triage.
