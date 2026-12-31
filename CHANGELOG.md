@@ -2,6 +2,14 @@
 
 All notable changes to Core Product Manager are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `references/what-breaks.md`. 32 questions on imports, invites, deletes, payments, messages, lists and files. Each has a default
+  answer for the spec and a test of two minutes. Sources read on 31 December 2026.
+- New: `scripts/hard_rows.py` writes 20 rows that break imports and exports and compares what comes back. Tests included.
+- Changed: a founder alone is the default. The task folder, the status file and the review order are gone from the workflow.
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - New: a one-page spec for one developer. The full template stays for money, permissions, personal data and migrations.

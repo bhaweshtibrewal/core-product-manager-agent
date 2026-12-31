@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/core-product-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/core-product-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -19,7 +19,21 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Core Product Manager Agent** is a free, open-source AI agent skill. It writes core specs with an actor walk-through and invariants check, accepts builds on production evidence and triages defects. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Core Product Manager Agent** is a free, open-source AI agent skill. It writes a one-page spec with the edge cases in it, puts hard data through what was built and triages defects. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+**Your developer says the import is done. Is it?** The agent writes 20 rows that break imports: a client called Null, a phone number
+with zeros in front, 5,000 characters in a note. You put them in, export and it says what your product did to them:
+
+```text
+$ python3 scripts/hard_rows.py check scripts/sample/back.csv
+  06 MISSING  a real family name that code reads as empty: did not come back. Did the import say so?
+  07 CHANGED  zeros in front: the zeros in front are gone: the field is stored as a number
+  17 CHANGED  5,003 characters: cut at 255 characters. Was the person told?
+```
+
+Shortened, from an invented export. Use a test account. It does not see the screen, mails or whether another account can see the
+rows. Before the build, `what-breaks.md` has 32 such questions by type of feature, each with a default answer. Run it inside
+`skills/core-product-manager-agent/`.
 
 ## What it does
 
@@ -62,19 +76,13 @@ The spec says what happens when the job breaks, so a half-built file is never ha
 
 The Core Product Manager agent owns what the core product does and proves it works.
 
-1. **Spec.** Every section, with a success line that is a runnable test.
-2. **Actor walk-through.** What each kind of user and agent sees, may do, cannot do, is recorded as and costs.
-3. **Invariants check.** Privacy, access, billing, permissions and records, ticked per spec.
-4. **Acceptance.** Proof scripts, production evidence and one verdict per row.
-5. **Defect and feedback triage.** Critical, Major or Minor severity and a defect card with owner and acceptance test.
-   User feedback is tagged to backlog items with repeat counts.
-6. **Rollout.** Ship dark, prove, then switch on in steps.
-7. **Backlog.** A proposed core backlog order with a reason per line. The CPO sets the final rank.
-
-The actor table ships with two examples: a shared workspace with agents and a plain SaaS with admin, member, viewer
-and API key. A filled one-page spec shows the whole template once.
-
-Specs and pages claim only what the capability status file marks Live. Each entry in that file cites its evidence.
+1. **One-page spec.** Three tests you can click, what is left out, a time box and an undo.
+2. **What breaks.** 32 questions on import, invite, delete, payment, messages, lists and files, with sources.
+3. **Hard rows.** A script that writes 20 test rows and compares the export with what went in.
+4. **Actor walk-through.** What each kind of user and agent sees, may do and cannot do.
+5. **Acceptance.** One verdict per test, on the live product only.
+6. **Defects and feedback.** Critical, Major or Minor, a card with the test that must pass and feedback counted by account.
+7. **Rollout.** Switched off, proven, then on in steps.
 
 </details>
 
@@ -107,30 +115,26 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/core-product-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your product anchor, invariants and any capability status file, then asks which evidence marks a capability Live. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from one sentence, before any question. Then the skill reads `.crew/profile.md` (shared by every crew
+member) and `.crew/core-product-manager-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. They are where specs go, what must never break and whether there is a test account. Skip any question, or say
+"reconfigure" later. No secrets are stored, only environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/core-product-manager-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/core-product-manager-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes. A missing figure is `[DATA_NEEDED]`. A number not yet decided is marked
-  PROVISIONAL with its owner.
-- Read the code or the current behaviour before you specify a change to it.
-- Only production evidence marks an item done. Passing tests alone never do.
-- Changes to permissions, billing, legal words, data migrations and production switches need the named owner's yes.
-  You prepare them. You do not ship them.
+- One page. Longer means the piece is too big: cut it in two and name the half that ships first.
+- Three tests at most, each one a person can click. The third is what they see when it goes wrong.
+- Only the live product marks an item done. Passing tests alone never do.
+- Money, permissions, legal words, data migrations and switches need the owner's yes. You prepare them.
 
 </details>
 
@@ -203,7 +207,7 @@ mkdir -p ~/.agents/skills && cp -R core-product-manager-agent/skills/core-produc
 
 ### What is Core Product Manager Agent?
 
-Core Product Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes core specs with an actor walk-through and invariants check, accepts builds on production evidence and triages defects.
+Core Product Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes a one-page spec with the edge cases in it, puts hard data through what was built and triages defects.
 
 ### Is Core Product Manager Agent a Claude skill?
 
@@ -283,6 +287,8 @@ Installer commands change between versions. If one fails, check it against your 
 skills/core-product-manager-agent/SKILL.md          the workflow (Agent Skills format)
 skills/core-product-manager-agent/references/       playbooks, templates and checklists the workflow loads
 AGENTS.md                         the same workflow for other agents
+skills/core-product-manager-agent/scripts/   the script the skill runs, with sample data beside it
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -300,6 +306,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/core-product-manager-agent   # the skills-ref package installs agentskills
 ```
 
