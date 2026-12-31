@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Core Product Manager Agent: Core specs with invariants and builds accepted on evidence. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Core Product Manager Agent: Find what breaks your feature before your customers do, in the spec and after. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Core Product Manager Agent: AI product manager
 
-<h3>Say what "done" means in production before engineering starts.</h3>
+<h3>Find what breaks your feature before your customers do, in the spec and after.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: the security questions a spec asks about an export button, then the production test it must pass." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of hard_rows.py on an invented export: a client called Null is gone, zeros in front are lost and a long note is cut." width="100%"></picture></p>
 
 </div>
 
@@ -23,35 +23,35 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Every seat is walked</h3>
+<h3>Edge cases with the answer ready</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Every seat is walked: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Edge cases with the answer ready: quoted from the worked example" width="470">
 
-The spec names what the admin, the member, the viewer and an API key can each do, with no cell left empty.
+Each question on what breaks comes with a default for the spec and a short test.
+
+<br clear="all">
+
+<h3>One page says when it is done</h3>
+
+<img align="right" src="assets/row-2.svg" alt="One page says when it is done: quoted from the worked example" width="470">
+
+The spec holds tests you can click yourself, not a wish.
+
+<br clear="all">
+
+<h3>A way back is written down first</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A way back is written down first: quoted from the worked example" width="470">
+
+How to undo the change is in the spec before anybody builds it.
 
 <br clear="all">
 
 <h3>Provisional choices are labelled</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Provisional choices are labelled: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="Provisional choices are labelled: quoted from the worked example" width="470">
 
 A number nobody has decided is marked provisional with an owner, so it is never mistaken for a decision.
-
-<br clear="all">
-
-<h3>A rollout with a way back</h3>
-
-<img align="right" src="assets/row-3.svg" alt="A rollout with a way back: quoted from the worked example" width="470">
-
-The switch starts off, opens to your own accounts first and says in advance how to undo it.
-
-<br clear="all">
-
-<h3>Failure is decided up front</h3>
-
-<img align="right" src="assets/row-4.svg" alt="Failure is decided up front: quoted from the worked example" width="470">
-
-The spec says what happens when the job breaks, so a half-built file is never handed out.
 
 <br clear="all">
 
@@ -83,6 +83,20 @@ The Core Product Manager agent owns what the core product does and proves it wor
 5. **Acceptance.** One verdict per test, on the live product only.
 6. **Defects and feedback.** Critical, Major or Minor, a card with the test that must pass and feedback counted by account.
 7. **Rollout.** Switched off, proven, then on in steps.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/core-product-manager-agent
+cd core-product-manager-agent/skills/core-product-manager-agent
+python3 scripts/hard_rows.py check scripts/sample/back.csv | grep -E "MISSING|CHANGED"
+```
 
 </details>
 
