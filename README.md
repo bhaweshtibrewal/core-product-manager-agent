@@ -21,20 +21,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 **Core Product Manager Agent** is a free, open-source AI agent skill. It writes a one-page spec with the edge cases in it, puts hard data through what was built and triages defects. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-**Your developer says the import is done. Is it?** The agent writes 20 rows that break imports: a client called Null, a phone number
-with zeros in front, 5,000 characters in a note. You put them in, export and it says what your product did to them:
-
-```text
-$ python3 scripts/hard_rows.py check scripts/sample/back.csv
-  06 MISSING  a real family name that code reads as empty: did not come back. Did the import say so?
-  07 CHANGED  zeros in front: the zeros in front are gone: the field is stored as a number
-  17 CHANGED  5,003 characters: cut at 255 characters. Was the person told?
-```
-
-Shortened, from an invented export. Use a test account. It does not see the screen, mails or whether another account can see the
-rows. Before the build, `what-breaks.md` has 32 such questions by type of feature, each with a default answer. Run it inside
-`skills/core-product-manager-agent/`.
-
 ## What it does
 
 <h3>Every seat is walked</h3>
@@ -73,6 +59,20 @@ The spec says what happens when the job breaks, so a half-built file is never ha
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**Your developer says the import is done. Is it?** The agent writes 20 rows that break imports: a client called Null, a phone number
+with zeros in front, 5,000 characters in a note. You put them in, export and it says what your product did to them:
+
+```text
+$ python3 scripts/hard_rows.py check scripts/sample/back.csv
+  06 MISSING  a real family name that code reads as empty: did not come back. Did the import say so?
+  07 CHANGED  zeros in front: the zeros in front are gone: the field is stored as a number
+  17 CHANGED  5,003 characters: cut at 255 characters. Was the person told?
+```
+
+Shortened, from an invented export. Use a test account. It does not see the screen, mails or whether another account can see the
+rows. Before the build, `what-breaks.md` has 32 such questions by type of feature, each with a default answer. Run it inside
+`skills/core-product-manager-agent/`.
 
 The Core Product Manager agent owns what the core product does and proves it works.
 
