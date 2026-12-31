@@ -142,7 +142,7 @@ def judge(n: int, cells: list[str]) -> tuple[str, str]:
         return "ok", "spaces removed"
     if n == 7 and any(re.sub(r"\D", "", c) == want.lstrip("0") for c in cells):
         return "CHANGED", "the zeros in front are gone: the field is stored as a number"
-    if n == 8 and re.search(r"1\.23456781\d*E\+?18|(?:12345678){2}000|12345678123456\d{5}", joined):
+    if n == 8 and re.search(rf"1\.{want[1:8]}\d*E\+?18|{want[:14]}\d{{5}}", joined):
         return "CHANGED", "the last digits are gone: the field is stored as a number"
     if n == 17:
         longest = max(norm, key=len)
