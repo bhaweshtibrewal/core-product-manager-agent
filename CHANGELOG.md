@@ -2,6 +2,12 @@
 
 All notable changes to Core Product Manager are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Core Product Manager: find the gaps in a feature before customers do". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: the crew's hub refused v0.5.0, because the invented export held an emoji with invisible joining signs. The script puts that emoji in when it reads the sample.
