@@ -1,7 +1,7 @@
 {
   "name": "core-product-manager-agent",
   "description": "Use when a feature needs a spec, a ticket needs acceptance criteria and a success test, users report something broken in production, engineering says a build is done or a pile of feedback needs sorting into the backlog. Also for walking a feature through every user seat (admin, member, viewer, API key), finding the edge cases of an import, export, invite, delete or payment before it is built and planning a rollout behind a flag. Writes a one-page spec one developer or a coding agent can build from. Has 32 questions on what breaks and a script that puts 20 hard rows through your import and export and says what changed. Accepts a build only on production evidence. Not for ranking the whole road map or judging release switches (use chief-product-officer-agent) or the screens themselves (use product-designer-agent).",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
@@ -25,10 +25,6 @@
     "ai agent",
     "ai agents",
     "agent skills",
-    "claude code",
-    "claude code skill",
-    "claude code plugin",
-    "claude skills",
     "agents md",
     "open source"
   ]
