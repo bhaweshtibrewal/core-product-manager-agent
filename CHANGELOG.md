@@ -2,6 +2,17 @@
 
 All notable changes to Core Product Manager are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- Fixed: `hard_rows.py check` said "zero came back empty" for `0,00` and "no cell holds 1234.50" for `1.234,50` and for `Rs. 1,234.50`.
+  Decimal commas and a short currency word with a dot are read now.
+- Fixed: a date with a short time such as `0:00` or `12:00 AM` was reported as lost.
+- Fixed: wrong reasons. An export without the note column said "cut at 15 characters". A name or note with other text around it was
+  called escaped HTML, a lost line break or removed marks.
+- Fixed: the short form in which Excel shows a long number, `1.23457E+18`, now gets its real reason: the last digits are gone.
+- Fixed: a title line above the header hid the semicolons, so every row was reported as changed.
+- Fixed: `make` into a folder that does not exist ended in a crash.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

@@ -99,3 +99,48 @@ def test_worked_example_shows_what_the_script_prints():
     with contextlib.redirect_stdout(buf):
         assert hr.main(["sample"]) == 1
     assert buf.getvalue().rstrip() in (ROOT / "references/worked-example.md").read_text()
+
+
+# Found by running the script on ordinary exports on 2027-01-02.
+def test_amounts_with_a_decimal_comma_or_rs_in_front():
+    for forms in (("10,00", "1.234,50", "0,00"), ("10,00 EUR", "1234,50 EUR", "0,00 EUR"), ("10,00", "1 234,50", "0,0"), ("Rs. 10.00", "Rs. 1,234.50", "Rs. 0.00")):
+        said = dict(zip(("10.00", "1234.50", "0"), forms))
+        out = check(lambda r: dict(safe(r), amount=said[r["amount"]]), delimiter=";")[1]
+        assert " ok " in line(out, 9) and " ok " in line(out, 10), (forms, line(out, 9), line(out, 10))
+    for wrong in ("123450", "12.345", "1.234", "1,234.5.0", "-1234,50", "1,234,50"):
+        out = check(lambda r: dict(safe(r), amount=wrong if r["amount"] == "1234.50" else r["amount"]))[1]
+        assert "CHANGED" in line(out, 9), wrong
+    out = check(lambda r: dict(safe(r), amount="none" if r["amount"] == "0" else r["amount"]))[1]
+    assert "no cell holds 0" in line(out, 10) and "empty" not in line(out, 10).split(":")[1]
+
+
+def test_dates_with_a_short_time():
+    for tail in (" 0:00", ", 12:00 AM", "T00:00:00Z"):
+        out = check(lambda r: dict(safe(r), date=r["date"] + tail))[1]
+        assert " ok " in line(out, 11) and " ok " in line(out, 12), (tail, line(out, 11))
+        out = check(lambda r: dict(safe(r), date=".".join(reversed(r["date"].split("-"))) + tail))[1]
+        assert "by country" in line(out, 11) and " note " in line(out, 12), (tail, line(out, 12))
+
+
+def test_the_reason_is_the_right_one():
+    gone = check(lambda r: dict(safe(r), note=""))[1]
+    assert "cut at" not in line(gone, 17) and "no cell holds" in line(gone, 17)
+    assert "cut at 300" in line(check(lambda r: dict(safe(r), note=r["note"][:300]))[1], 17)
+    assert "cut at 303" in line(check(lambda r: dict(safe(r), note=r["note"][:300] + "..." * (len(r["note"]) > 300)))[1], 17)
+    wrapped = check(lambda r: dict(safe(r), name="Mr " + r["name"], note="<p>" + r["note"] + "</p>"))[1]
+    for n in (1, 3, 15, 17, 18):
+        assert "other text around it" in line(wrapped, n), line(wrapped, n)
+    assert "HTML codes" in line(check(lambda r: dict(safe(r), name=r["name"].replace("'", "&#39;")))[1], 18)
+    excel = check(lambda r: dict(safe(r), note="1.23457E+18" if r["note"].isdigit() else r["note"]))[1]
+    assert "last digits are gone" in line(excel, 8)
+
+
+def test_a_title_above_the_header():
+    text = f"Contacts\nname;email;amount\nPlain Control;{hr.address(1)};10.00\nTest Row;{hr.address(9)};1234.50\n"
+    out = check(raw=text.encode())[1]
+    assert " ok " in line(out, 1) and " ok " in line(out, 9)
+
+
+def test_make_in_a_folder_that_is_not_there():
+    with tempfile.TemporaryDirectory() as t:
+        assert hr.main(["make", str(pathlib.Path(t, "no", "h.csv"))]) == 2

@@ -74,6 +74,8 @@ def make(path: str) -> int:
             w.writerows(record(n) for n in ROWS)
     except FileExistsError:
         raise Stop(f"{path} exists. Give a new name, nothing is overwritten.") from None
+    except OSError as e:
+        raise Stop(f"{path} cannot be written: {e.strerror}.") from None
     print(f"Wrote {len(ROWS)} rows to {path}. Import them into a test account, export and run: hard_rows.py check <export>")
     return 0
 
@@ -91,7 +93,7 @@ def load(path: str) -> tuple[list[list[str]], list[str]]:
         text = raw.decode("cp1252", "replace")
         notes.append("The export is not UTF-8. Names in other scripts cannot survive this")
     csv.field_size_limit(10_000_000)
-    first = text.lstrip("\r\n").splitlines()[0] if text.strip() else ""
+    first = next((x for x in text.splitlines() if "," in x or ";" in x or "\t" in x), "")  # a title can stand above the header
     rows = [r for r in csv.reader(text.splitlines(keepends=True), delimiter=max(",;\t", key=first.count)) if any(c.strip() for c in r)]
     if not rows:
         raise Stop(f"{p.name} is empty.")
@@ -99,14 +101,24 @@ def load(path: str) -> tuple[list[list[str]], list[str]]:
 
 
 def as_number(text: str) -> float | None:
-    m = re.fullmatch(r"[^\d.,-]{0,4}\s*(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?)\s*\D{0,4}", text.strip())
+    """1,234.50 and 1.234,50 are the same amount. Rs. and other signs may stand in front."""
+    text = re.sub(r"^[A-Za-z]{1,3}\.", "", text.strip())
+    m = re.fullmatch(r"[^\d.,-]{0,4}\s*(-?\d{1,3}(?:[. \u00a0\u202f]\d{3})+|-?\d+),(\d{1,2})\s*\D{0,4}", text)
+    if m:
+        return float(re.sub(r"[^\d-]", "", m[1]) + "." + m[2])
+    m = re.fullmatch(r"[^\d.,-]{0,4}\s*(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?)\s*\D{0,4}", text)
     return float(m[1].replace(",", "")) if m else None
+
+
+def day_of(text: str) -> str:
+    """The cell without a time of day behind the date."""
+    return re.split(r",?[T ]\d{1,2}:\d\d", text.strip(), maxsplit=1)[0]
 
 
 def as_date(text: str) -> dt.date | None:
     for f in ("%Y-%m-%d", "%Y/%m/%d", "%d %b %Y", "%d %B %Y", "%b %d, %Y", "%B %d, %Y"):
         try:
-            return dt.datetime.strptime(re.sub(r"[T ]\d\d:\d\d.*$", "", text.strip()), f).date()
+            return dt.datetime.strptime(day_of(text), f).date()
         except ValueError:
             pass
     return None
@@ -125,12 +137,12 @@ def judge(n: int, cells: list[str]) -> tuple[str, str]:
     if field == "amount":
         if any(as_number(c) == float(want) for c in cells):
             return "ok", ""
-        return "CHANGED", "zero came back empty" if n == 10 else f"no cell holds {want}"
+        return "CHANGED", "zero came back empty" if n == 10 and any(not c.strip() for c in cells) else f"no cell holds {want}"
     if field == "date":
         good, dates = dt.date.fromisoformat(want), [d for d in map(as_date, cells) if d]
         if good in dates:
             return "ok", ""
-        flat = [re.sub(r"\D+", "/", c.strip()).strip("/") for c in cells]
+        flat = [re.sub(r"\D+", "/", day_of(c)).strip("/") for c in cells]
         if n == 11 and (dt.date(2026, 4, 3) in dates):
             return "CHANGED", "day and month are swapped"
         if any(f in ("03/04/2026", "3/4/2026", "04/03/2026", "4/3/2026") for f in flat):
@@ -144,10 +156,12 @@ def judge(n: int, cells: list[str]) -> tuple[str, str]:
         return "ok", "spaces removed"
     if n == 7 and any(re.sub(r"\D", "", c) == want.lstrip("0") for c in cells):
         return "CHANGED", "the zeros in front are gone: the field is stored as a number"
-    if n == 8 and re.search(rf"1\.{want[1:8]}\d*E\+?18|{want[:14]}\d{{5}}", joined):
+    if n == 8 and re.search(rf"1[.,]23\d*E\+?18|{want[:14]}\d{{5}}", joined):
         return "CHANGED", "the last digits are gone: the field is stored as a number"
-    if n == 17:
-        longest = max(norm, key=len)
+    if any(want in c for c in norm):
+        return "CHANGED", "came back with other text around it"
+    longest = max(norm, key=len)
+    if n == 17 and longest and want.startswith(longest.rstrip(". \u2026")):
         return "CHANGED", f"cut at {len(longest):,} characters. Was the person told?"
     if want in html.unescape(joined):
         return "CHANGED", "came back with HTML codes inside (&lt; or &amp;): it is stored escaped"
